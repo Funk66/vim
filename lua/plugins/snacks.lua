@@ -66,7 +66,17 @@ return {
   opts = {
     bigfile = { enabled = true },
     gh = { enabled = true },
-    gitbrowse = { enable = true },
+    gitbrowse = {
+      enable = true,
+      url_patterns = {
+        ["gitlab%.nebius%.dev"] = {
+          branch = "/-/tree/{branch}",
+          file = "/-/blob/{branch}/{file}#L{line_start}-{line_end}",
+          permalink = "/-/blob/{commit}/{file}#L{line_start}-{line_end}",
+          commit = "/-/commit/{commit}",
+        },
+      },
+    },
     image = { enabled = true },
     input = { enabled = true },
     notifier = { enabled = true },
